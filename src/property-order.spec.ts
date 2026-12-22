@@ -1,6 +1,7 @@
-import { createPropertyOrder } from './property-order.js';
 import mdnProperties from 'mdn-data/css/properties.json' with { type: 'json' };
 import { describe, expect, it } from 'vitest';
+
+import { createPropertyOrder } from './property-order.js';
 
 interface MdnProperty {
   /** For a shorthand, the longhands it resets. */

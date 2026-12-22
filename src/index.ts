@@ -1,5 +1,6 @@
-import { createPropertyOrder } from './property-order.js';
 import type { Config } from 'stylelint';
+
+import { createPropertyOrder } from './property-order.js';
 
 /**
  * Shared Stylelint config for Angular SCSS.

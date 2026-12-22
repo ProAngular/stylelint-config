@@ -1,12 +1,13 @@
 import { readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 
-import config from './index.js';
 import { check, resolveConfig } from 'prettier';
 import type { Options } from 'prettier';
 import stylelint from 'stylelint';
 import type { LintResult, LinterResult, Warning } from 'stylelint';
 import { describe, expect, it } from 'vitest';
+
+import config from './index.js';
 
 const ROOT: string = fileURLToPath(new URL('..', import.meta.url));
 
