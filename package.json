@@ -9,7 +9,7 @@
     "stylelint",
     "stylelint-config"
   ],
-  "homepage": "https://github.com/ProAngular/stylelint-config#readme",
+  "homepage": "https://www.proangular.com",
   "bugs": {
     "url": "https://github.com/ProAngular/stylelint-config/issues"
   },
@@ -17,8 +17,19 @@
     "type": "git",
     "url": "git+https://github.com/ProAngular/stylelint-config.git"
   },
+  "funding": {
+    "type": "github",
+    "url": "https://github.com/sponsors/proangular"
+  },
   "license": "MIT",
   "author": "Pro Angular <webmaster@proangular.com>",
+  "contributors": [
+    {
+      "name": "Cody Tolene",
+      "email": "webmaster@codytolene.com",
+      "url": "https://www.codytolene.com"
+    }
+  ],
   "type": "module",
   "exports": {
     ".": {
@@ -29,6 +40,9 @@
   "files": [
     "dist"
   ],
+  "publishConfig": {
+    "access": "public"
+  },
   "engines": {
     "node": ">=24.15.0 <25",
     "npm": ">=12.2.2 <13"
@@ -39,6 +53,7 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "lint": "eslint . --max-warnings 0",
+    "prepack": "npm run build",
     "test": "vitest run",
     "test:coverage": "vitest run --coverage",
     "typecheck": "tsc --noEmit",
