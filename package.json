@@ -1,0 +1,86 @@
+{
+  "name": "@proangular/stylelint-config",
+  "version": "22.0.0",
+  "description": "Shared Stylelint configuration for Angular SCSS.",
+  "keywords": [
+    "angular",
+    "proangular",
+    "scss",
+    "stylelint",
+    "stylelint-config"
+  ],
+  "homepage": "https://www.proangular.com",
+  "bugs": {
+    "url": "https://github.com/ProAngular/stylelint-config/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ProAngular/stylelint-config.git"
+  },
+  "funding": {
+    "type": "github",
+    "url": "https://github.com/sponsors/proangular"
+  },
+  "license": "MIT",
+  "author": "Pro Angular <webmaster@proangular.com>",
+  "contributors": [
+    {
+      "name": "Cody Tolene",
+      "email": "webmaster@codytolene.com",
+      "url": "https://www.codytolene.com"
+    }
+  ],
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "engines": {
+    "node": ">=24.15.0 <25",
+    "npm": ">=12.2.2 <13"
+  },
+  "packageManager": "npm@12.2.2",
+  "scripts": {
+    "build": "tsc --project tsconfig.build.json",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "lint": "eslint . --max-warnings 0",
+    "prepack": "npm run build",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "typecheck": "tsc --noEmit",
+    "update:packages:check": "ncu",
+    "update:packages:run": "ncu -u"
+  },
+  "peerDependencies": {
+    "stylelint": "^18.2.0"
+  },
+  "dependencies": {
+    "known-css-properties": "^0.37.0",
+    "stylelint-config-standard-scss": "^18.0.0",
+    "stylelint-order": "^9.0.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@trivago/prettier-plugin-sort-imports": "^7.0.0",
+    "@types/node": "^24.19.5",
+    "@vitest/coverage-v8": "^5.1.2",
+    "eslint": "^10.17.0",
+    "eslint-plugin-jsdoc": "^65.9.1",
+    "mdn-data": "^2.39.0",
+    "npm-check-updates": "^23.1.1",
+    "prettier": "^3.10.3",
+    "stylelint": "^18.2.0",
+    "typescript": "~6.0",
+    "typescript-eslint": "^8.77.0",
+    "vitest": "^5.1.2"
+  }
+}

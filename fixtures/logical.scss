@@ -1,0 +1,11 @@
+section {
+  float: left;
+  height: 100%;
+  margin: 0 auto;
+  max-width: 40rem;
+  padding-left: var(--space-2);
+  position: absolute;
+  text-align: right;
+  top: 0;
+  transition: width var(--motion-fast);
+}

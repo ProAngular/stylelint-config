@@ -1,0 +1,14 @@
+:host {
+  --space-1: 4px;
+  --space-2: 8px;
+
+  border-radius: var(--radius-1);
+  border-end-end-radius: 0;
+  color: var(--color-text);
+  display: grid;
+}
+
+button {
+  all: unset;
+  align-items: center;
+}

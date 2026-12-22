@@ -1,0 +1,12 @@
+section {
+  block-size: 100%;
+  float: inline-start;
+  inset-block-start: 0;
+  margin-block: 0;
+  margin-inline: auto;
+  max-inline-size: 40rem;
+  padding-inline-start: var(--space-2);
+  position: absolute;
+  text-align: end;
+  transition: inline-size var(--motion-fast);
+}
