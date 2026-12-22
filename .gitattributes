@@ -1,0 +1,2 @@
+# Prettier requires LF, so check files out with LF on every platform.
+* text=auto eol=lf

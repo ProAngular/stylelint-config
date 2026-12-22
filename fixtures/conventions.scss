@@ -1,0 +1,20 @@
+@use 'controls' as *;
+@import 'legacy';
+
+// ---------------
+// Card
+// ---------------
+.card__title--large {
+  background-color: #fff;
+  border-color: rgb(0 0 0 / 10%);
+  color: white;
+}
+
+p {
+  max-inline-size: 60ch;
+}
+
+/* stylelint-disable-next-line color-no-hex */
+a {
+  color: #000;
+}

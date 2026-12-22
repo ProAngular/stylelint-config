@@ -1,0 +1,139 @@
+@use 'sass:list';
+@use 'sass:map';
+@use 'sass:math';
+@use 'breakpoints' as breakpoints;
+@use 'controls' as controls;
+
+// Spacing steps in pixels. The names match the design tokens.
+$space-steps: (
+  'extra-small': 4px,
+  'small': 8px,
+  'medium': 16px,
+);
+$content-size: calc(
+  100% - var(--space-4) - var(--space-4) - var(--sidebar-inline-size) - var(
+      --rail
+    )
+);
+$fluid-ratio: math.div(1440px - 320px, 100) + math.div(960px - 240px, 100) +
+  math.div(720px - 120px, 100);
+
+@function step($name) {
+  @if map.has-key($space-steps, $name) {
+    @return map.get($space-steps, $name);
+  } @else if $name == 'none' {
+    @return 0;
+  } @else {
+    @error 'Unknown spacing step "#{$name}".';
+  }
+}
+
+@mixin focus-ring(
+  $color: var(--color-focus),
+  $offset: 2px,
+  $size: 2px,
+  $style: solid
+) {
+  outline: $size $style $color;
+  outline-offset: $offset;
+}
+
+%visually-hidden {
+  clip-path: inset(50%);
+  position: absolute;
+}
+
+/* The host lays out the header above the content. */
+:host {
+  --card-gap: var(--space-2);
+  --card-inline-size: 100%;
+
+  border: var(--hairline) solid var(--color-border);
+  border-radius: var(--radius-2);
+  border-end-end-radius: 0;
+  box-shadow:
+    0 1px 2px color-mix(in srgb, var(--color-shadow) 20%, transparent),
+    0 4px 8px color-mix(in srgb, var(--color-shadow) 10%, transparent);
+  display: grid;
+  font-family: 'Segoe UI', Roboto, sans-serif;
+  gap: var(--card-gap);
+  grid-template-areas:
+    'header header'
+    'nav content';
+  grid-template-columns:
+    [nav-start] minmax(0, 1fr) [content-start] minmax(0, 3fr)
+    [content-end];
+  inline-size: min(100%, #{$content-size});
+  margin-inline: auto;
+  overflow-x: auto;
+  padding: var(--space-4);
+  transition:
+    background-color var(--motion-fast) ease-out,
+    border-color var(--motion-fast) ease-out;
+
+  &:host([hidden]) {
+    display: none;
+  }
+
+  > header {
+    font-size: clamp(1rem, 0.5rem + 1vw, 2rem);
+    padding-block: step('small');
+    text-align: start;
+
+    h2,
+    h3 {
+      margin: 0;
+    }
+  }
+
+  ul > li:not(:last-child) {
+    margin-block-end: math.div(step('medium'), 2);
+  }
+
+  a:is(:hover, :focus-visible) {
+    @include focus-ring($offset: 4px);
+
+    color: var(--color-link-active);
+  }
+
+  button {
+    all: unset;
+    align-items: center;
+    display: inline-flex;
+    offset-anchor: top left;
+
+    @include breakpoints.from('tablet') {
+      padding-inline: var(--space-3);
+    }
+
+    &.primary {
+      background-color: var(--color-primary);
+    }
+
+    &[aria-pressed='true']::before {
+      content: '';
+      inset: 0;
+      position: absolute;
+    }
+  }
+
+  @each $name, $size in $space-steps {
+    .gap-#{$name} {
+      gap: $size;
+    }
+  }
+
+  @media (width >= 48rem) and (prefers-reduced-motion: no-preference) {
+    animation: fade-in var(--motion-slow) both;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
