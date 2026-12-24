@@ -12,14 +12,12 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  verify:
-    uses: ./.github/workflows/verify.yml
-
   # Creates the version's tag. A merge that leaves the version alone finds the
-  # tag already there and releases nothing.
+  # tag already there and releases nothing. The checks do not run again here,
+  # because the pull request has to pass them before it can merge.
   tag:
-    needs: verify
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     permissions:
       contents: write
     outputs:
@@ -49,6 +47,7 @@ jobs:
     needs: tag
     if: needs.tag.outputs.created == 'true'
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     permissions:
       contents: read
       # Lets npm trust this workflow and attach provenance, with no stored token.
